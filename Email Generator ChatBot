@@ -1,0 +1,49 @@
+from openai import OpenAI
+
+client = OpenAI(api_key="sk-proj-abc123xyz456")
+
+import google.generativeai as genai
+
+genai.configure(api_key="AIzaSyDihje5X9eDC29xlof41o18Mn_RSKguZnk")
+
+model = genai.GenerativeModel("gemini-2.5-flash")
+
+def generate_email(topic):
+
+    response = model.generate_content(
+        f"Write a professional email about {topic}"
+    )
+
+    return response.text
+
+
+topic = input("Enter email topic: ")
+
+email = generate_email(topic)
+
+print("\nGenerated Email:\n")
+print(email)
+
+INPUT : Enter email topic: leave for 2 days
+OUTPUT : 
+
+Generated Email:
+
+Subject: Leave Request - [Your Name] - [Start Date] to [End Date]
+
+Dear [Manager's Name],
+
+I am writing to formally request two days of [annual leave/personal leave/sick leave, if applicable] on **[Start Date, e.g., Monday, October 23rd]** and **[End Date, e.g., Tuesday, October 24th]**.
+
+The reason for my leave is [briefly state a reason, if comfortable and applicable, e.g., a personal appointment / a short break / feeling unwell and needing to recover].
+
+I will ensure all my urgent tasks are completed and any necessary handovers are made before my absence. I will also set up an out-of-office reply for my email. For any critical matters that may arise during my leave, [Optional: You can mention a colleague who will be covering for you, e.g., "Jane Doe will be aware of my ongoing projects and can assist if needed."].
+
+I will have limited access to email/phone during this time but will check for urgent matters if absolutely necessary.
+
+Thank you for considering my request. Please let me know if these dates work with the team's schedule.
+
+Best regards,
+
+[Your Full Name]
+[Your Job Title]
